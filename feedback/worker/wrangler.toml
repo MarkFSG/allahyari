@@ -1,0 +1,17 @@
+name = "allahyari-feedback"
+main = "index.mjs"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[observability]
+enabled = false
+
+[vars]
+SITE_ORIGIN = "https://markfsg.github.io"
+SITE_HOSTNAME = "markfsg.github.io"
+TURNSTILE_SITE_KEY = "REPLACE_WITH_PUBLIC_SITE_KEY"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "allahyari-feedback"
+database_id = "REPLACE_WITH_DATABASE_ID"

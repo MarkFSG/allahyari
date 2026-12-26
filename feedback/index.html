@@ -1,0 +1,15 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Feedback | نظرات کتابخانه</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="wrap"><a href="../" id="back">← کتابخانه</a><select id="locale" aria-label="Language"><option value="fa">فارسی</option><option value="ar">العربية</option><option value="ur">اردو</option><option value="en">English</option></select><h1 id="title">نظرات و پیشنهادها</h1></div></header>
+<main><section class="panel"><h2 id="formtitle"></h2><form id="feedback">
+<label><span id="scope-label"></span><select name="scope"><option value="general"></option><option value="video"></option><option value="timestamp"></option></select></label>
+<label id="video-row" hidden><span id="video-label"></span><select name="video_id"></select></label>
+<label id="time-row" hidden><span id="time-label"></span><select name="cue"></select><input name="manual" placeholder="1:23:45" inputmode="numeric" hidden></label>
+<p id="replying" hidden></p><button type="button" id="cancel-reply" hidden></button>
+<label><span id="name-label"></span><input name="name" maxlength="80" autocomplete="off" dir="auto"></label>
+<label><span id="body-label"></span><textarea name="body" rows="5" maxlength="2000" required dir="auto"></textarea></label>
+<div class="trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<label class="check"><input type="checkbox" name="showCountry" checked><span id="country-label"></span></label>
+<p class="muted" id="privacy"></p><div id="challenge"></div>
+<button class="primary" id="send" disabled type="submit"></button><p id="status" role="status" aria-live="polite"></p>
+</form></section><section class="panel"><h2 id="comments-title"></h2><label><span id="filter-label"></span><select id="filter"><option value="all"></option><option value="general"></option><option value="selected"></option></select></label><div id="comments" aria-live="polite"></div><button id="more" hidden></button></section></main>
+<footer><a href="admin.html" id="admin-link"></a></footer><script type="module" src="app.js"></script></body></html>
