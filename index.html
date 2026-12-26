@@ -133,4 +133,5 @@ query.addEventListener('input',update);lang.onchange=update;order.onchange=sort;
 one('#expand').onclick=()=>{const v=programmes.filter(o=>!o.d.hidden);const next=!v.every(o=>o.d.open);v.forEach(o=>o.d.open=next);expLabel()};
 one('#topButton').onclick=()=>one('#panel').scrollIntoView({block:'start'});window.addEventListener('scroll',()=>one('#topButton').hidden=scrollY<720,{passive:true});
 document.body.classList.add('on');one('#panel').hidden=false;window.addEventListener('hashchange',showLink);sort();update();showLink()
-</script></body></html>
+</script>
+<script defer src="feedback/archive-link.js"></script></body></html>
