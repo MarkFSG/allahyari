@@ -1,2 +1,2 @@
-// Public endpoint only. Leave blank until the Worker has passed production smoke tests.
-export const API = '';
+// Public endpoint only. No credentials belong here.
+export const API = 'https://allahyari-feedback.newshamstailor.workers.dev';
