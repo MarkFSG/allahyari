@@ -38,7 +38,7 @@ summary{padding:14px;grid-template-columns:minmax(0,1fr) 28px;gap:4px 8px}.meta{
 <svg class="pattern" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="tile" width="92" height="92" patternUnits="userSpaceOnUse"><g stroke="#d8c086" stroke-width="1" fill="none"><path d="M46 1 59 32 91 46 59 60 46 91 33 60 1 46 33 32Z M14 14 46 26 78 14 66 46 78 78 46 66 14 78 26 46Z M0 0 14 14M92 0 78 14M0 92 14 78M92 92 78 78"/><path d="M46 32 60 46 46 60 32 46Z M36 36H56V56H36Z"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#tile)"/></svg>
 <div class="wrap"><div class="brand"><svg viewBox="0 0 40 38" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20 12Q13 6 3 7V30Q14 29 20 34Q26 29 37 30V7Q27 6 20 12V34M8 13Q13 13 16 15M8 18Q13 18 16 20M8 23Q13 23 16 25M24 11V24L28 21L32 23V8"/></svg>کتابخانهٔ موضوعی<small>راهنمای غیررسمی</small></div>
 <h1>برنامه‌های شیخ حسن اللهیاری</h1><p>موضوع را پیدا کنید و روی زمان یا عنوان آن بزنید تا همان بخش در یوتیوب پخش شود.</p>
-<div class="stats"><span>۸ برنامه</span><span>۸۶۷ زمان</span><span>۴ زبان</span><span>۲۹ ساعت و ۴۲ دقیقه</span></div></div></header>
+<div class="stats"><span>۱۰ برنامه</span><span>۹۶۵ زمان</span><span>۴ زبان</span><span>۳۹ ساعت و ۱۵ دقیقه</span></div></div></header>
 <main><section id="panel" hidden aria-label="جست‌وجو و انتخاب موضوع">
 <form class="toolbar" role="search"><label class="query"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="جست‌وجو در عنوان، موضوع یا زمان" placeholder="جست‌وجوی موضوع، کتاب یا زمان" dir="auto" autocomplete="off"></label>
 <select id="language" aria-label="زبان برنامه"><option value="">همهٔ زبان‌ها</option><option value="fa">فارسی</option><option value="ar">العربية</option><option value="ur">اردو</option><option value="en">English</option></select>
@@ -100,6 +100,10 @@ const norm=s=>s.normalize('NFKD').toLowerCase().replace(/[\u064b-\u065f\u0670\u0
 let tag='',timer;
 const flash=s=>{one('#note').textContent=s;clearTimeout(timer);timer=setTimeout(()=>one('#note').textContent='',2700)};
 const programmes=all('details').map(d=>({d,title:norm(d.querySelector('summary .lead').textContent),rows:Array.from(d.querySelectorAll('.cue'),a=>({a,t:norm(a.textContent),tags:a.dataset.g.split(' ')}))}));
+// Derive archive totals from all programmes, independently of filters.
+const totalSeconds=programmes.reduce((sum,{d})=>sum+d.querySelector('summary .meta bdi').textContent.trim().split(':').reduce((seconds,part)=>seconds*60+Number(part),0),0);
+const archiveStats=[fa(programmes.length)+' برنامه',fa(programmes.reduce((sum,{rows})=>sum+rows.length,0))+' زمان',fa(new Set(programmes.map(({d})=>d.dataset.lang)).size)+' زبان',fa(Math.floor(totalSeconds/3600))+' ساعت و '+fa(Math.floor(totalSeconds%3600/60))+' دقیقه'];
+all('.stats span').forEach((span,index)=>span.textContent=archiveStats[index]);
 function expLabel(){const visible=programmes.filter(({d})=>!d.hidden);one('#expand').hidden=!visible.length;one('#expand').textContent=visible.every(({d})=>d.open)?'بستن همه':'باز کردن همه'}
 function update(){
  const w=norm(query.value).trim().split(/\s+/).filter(Boolean);let n=0,k=0;
